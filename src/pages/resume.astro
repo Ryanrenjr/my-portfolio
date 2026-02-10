@@ -1,0 +1,461 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+
+// (原下载链接配置已移除)
+---
+
+<BaseLayout title="Resume | Ryan Ren">
+  <Navbar />
+
+  <main
+    class="min-h-screen bg-zinc-950 text-white pt-32 pb-20 px-6 relative overflow-hidden"
+  >
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:2rem_2rem] pointer-events-none opacity-20"
+    >
+    </div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div
+        class="mb-12 animate-enter-up opacity-0"
+        style="animation-delay: 0ms; animation-fill-mode: forwards;"
+      >
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-neutral-500 hover:text-white transition-colors group"
+        >
+          <div
+            class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 group-hover:bg-white/5 transition-all"
+          >
+            <svg
+              class="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg
+            >
+          </div>
+          <span class="text-xs font-mono tracking-widest uppercase">
+            <span class="lang-en">Return Home</span>
+            <span class="lang-zh">返回首页</span>
+          </span>
+        </a>
+      </div>
+
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-20 animate-enter-up opacity-0"
+        style="animation-delay: 100ms;"
+      >
+        <div>
+          <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-2">
+            <span class="lang-en">Resume.</span>
+            <span class="lang-zh">简历.</span>
+          </h1>
+          <p class="text-neutral-400 font-mono text-sm">
+            <span class="text-cyan-400">Ryan Ren</span>
+            <span class="text-neutral-600 px-2">/</span>
+            <span class="lang-en">Full-Stack Developer & Designer</span>
+            <span class="lang-zh">全栈开发者 & 设计师</span>
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="mb-16 animate-enter-up opacity-0"
+        style="animation-delay: 200ms;"
+      >
+        <h2
+          class="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-8 border-b border-white/10 pb-2"
+        >
+          <span class="lang-en">Education / Kernel</span>
+          <span class="lang-zh">教育背景 / 核心</span>
+        </h2>
+
+        <div class="relative pl-8 border-l border-white/10">
+          <div
+            class="absolute -left-[5px] top-0 w-2.5 h-2.5 bg-cyan-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.8)]"
+          >
+          </div>
+
+          <div class="group">
+            <div
+              class="text-2xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors"
+            >
+              <span class="lang-en">Imperial College London</span>
+              <span class="lang-zh">帝国理工学院 (IC)</span>
+            </div>
+            <div class="text-lg text-white/80 mb-2 font-serif">
+              <span class="lang-en"
+                >MSc Applied Computational Science and Engineering (ACSE)</span
+              >
+              <span class="lang-zh">应用计算科学与工程硕士 (ACSE)</span>
+            </div>
+            <div class="text-sm text-neutral-500 font-mono mb-4">
+              <span class="lang-en">Incoming 2026 - London, UK</span>
+              <span class="lang-zh">2026 入学 - 英国伦敦</span>
+            </div>
+            <p class="text-neutral-400 text-sm leading-relaxed max-w-2xl">
+              <span class="lang-en"
+                >Focusing on high-performance computing, numerical modelling,
+                and machine learning algorithms. Bridging the gap between
+                theoretical math and practical software engineering.</span
+              >
+              <span class="lang-zh"
+                >专注于高性能计算、数值建模与机器学习算法。致力于连接理论数学与工程实践，探索复杂系统的数字化解法。</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mb-16 animate-enter-up opacity-0"
+        style="animation-delay: 300ms;"
+      >
+        <h2
+          class="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-8 border-b border-white/10 pb-2"
+        >
+          <span class="lang-en">Experience / Changelog</span>
+          <span class="lang-zh">工作经历 / 更新日志</span>
+        </h2>
+
+        <div
+          class="space-y-12 relative border-l border-white/10 ml-3 md:ml-0 md:pl-0"
+        >
+          <div class="relative pl-8 md:pl-12 group">
+            <div
+              class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-zinc-800 border border-white/20 rounded-full group-hover:bg-white group-hover:scale-125 transition-all"
+            >
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2"
+            >
+              <h3
+                class="text-xl font-bold text-white group-hover:text-cyan-200 transition-colors"
+              >
+                <span class="lang-en">Technical Operations Manager</span>
+                <span class="lang-zh">技术运营经理</span>
+              </h3>
+              <span class="text-xs font-mono text-neutral-500"
+                >Dec 2024 – Jun 2025</span
+              >
+            </div>
+            <div class="text-sm font-medium text-cyan-500/80 mb-4">
+              Fuji Fusion Restaurant · London · UK
+            </div>
+
+            <ul
+              class="list-disc list-outside ml-4 text-sm text-neutral-400 space-y-2 marker:text-neutral-700"
+            >
+              <li>
+                <span class="lang-en"
+                  >Built the digital stack from scratch: POS integration
+                  (Worldpay), kitchen display systems, and self-service kiosks.</span
+                >
+                <span class="lang-zh"
+                  >从零搭建餐厅数字技术栈：集成 POS
+                  (Worldpay)、后厨显示系统及自助点餐终端。</span
+                >
+              </li>
+              <li>
+                <span class="lang-en"
+                  >Engineered the local network infrastructure (LAN/Wi-Fi)
+                  covering complex basement layouts.</span
+                >
+                <span class="lang-zh"
+                  >设计并部署复杂地下室环境的局域网/Wi-Fi
+                  基础设施，确保信号覆盖无死角。</span
+                >
+              </li>
+              <li>
+                <span class="lang-en"
+                  >Designed Standard Operating Procedures (SOPs) for digital
+                  incident handling, reducing system downtime significantly.</span
+                >
+                <span class="lang-zh"
+                  >制定数字事故处理
+                  SOP，标准化员工操作流程，显著降低系统停机时间。</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="relative pl-8 md:pl-12 group">
+            <div
+              class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-zinc-800 border border-white/20 rounded-full group-hover:bg-white group-hover:scale-125 transition-all"
+            >
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2"
+            >
+              <h3
+                class="text-xl font-bold text-white group-hover:text-cyan-200 transition-colors"
+              >
+                <span class="lang-en">Digital Product Associate</span>
+                <span class="lang-zh">数字产品专员</span>
+              </h3>
+              <span class="text-xs font-mono text-neutral-500"
+                >Apr 2024 – Present</span
+              >
+            </div>
+            <div class="text-sm font-medium text-cyan-500/80 mb-4">
+              Leo Visa Service · London · UK
+            </div>
+
+            <ul
+              class="list-disc list-outside ml-4 text-sm text-neutral-400 space-y-2 marker:text-neutral-700"
+            >
+              <li>
+                <span class="lang-en"
+                  >Spearheaded the digital branding strategy, utilizing
+                  AI-assisted graphics to enhance visual identity.</span
+                >
+                <span class="lang-zh"
+                  >主导数字品牌策略，利用 AI
+                  辅助图形生成技术升级品牌视觉识别系统。</span
+                >
+              </li>
+              <li>
+                <span class="lang-en"
+                  >Produced short-form video content driving user engagement and
+                  brand awareness.</span
+                >
+                <span class="lang-zh"
+                  >制作高质量短视频内容，有效提升用户参与度与品牌市场认知。</span
+                >
+              </li>
+              <li>
+                <span class="lang-en"
+                  >Coordinated offline events and managed client digital
+                  hand-off workflows.</span
+                >
+                <span class="lang-zh"
+                  >统筹线下活动执行，并优化客户数字交付流程的体验。</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="relative pl-8 md:pl-12 group">
+            <div
+              class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-zinc-800 border border-white/20 rounded-full group-hover:bg-white group-hover:scale-125 transition-all"
+            >
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2"
+            >
+              <h3
+                class="text-xl font-bold text-white group-hover:text-cyan-200 transition-colors"
+              >
+                <span class="lang-en">Design Intern</span>
+                <span class="lang-zh">设计实习生</span>
+              </h3>
+              <span class="text-xs font-mono text-neutral-500"
+                >Nov 2022 – May 2023</span
+              >
+            </div>
+            <div class="text-sm font-medium text-cyan-500/80 mb-4">
+              Qicheng Global Travel · Leeds · UK
+            </div>
+
+            <ul
+              class="list-disc list-outside ml-4 text-sm text-neutral-400 space-y-2 marker:text-neutral-700"
+            >
+              <li>
+                <span class="lang-en"
+                  >Designed promotional posters and visual assets for global
+                  travel packages.</span
+                >
+                <span class="lang-zh"
+                  >设计全球旅游产品的推广海报及核心视觉资产。</span
+                >
+              </li>
+              <li>
+                <span class="lang-en"
+                  >Translated and localized marketing copy for diverse
+                  international audiences.</span
+                >
+                <span class="lang-zh"
+                  >负责国际市场营销文案的翻译与本地化适配。</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-12 animate-enter-up opacity-0"
+        style="animation-delay: 400ms;"
+      >
+        <div>
+          <h2
+            class="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-8 border-b border-white/10 pb-2"
+          >
+            <span class="lang-en">Select Projects</span>
+            <span class="lang-zh">精选项目</span>
+          </h2>
+          <div class="space-y-8">
+            <div class="group">
+              <div class="flex justify-between items-start mb-2">
+                <h3
+                  class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors"
+                >
+                  <span class="lang-en">Lightweight Vision Model</span>
+                  <span class="lang-zh">轻量级 AI 视觉模型</span>
+                </h3>
+                <a
+                  href="https://github.com/Ryanrenjr/lightweight-vision-latency"
+                  target="_blank"
+                  class="text-xs border border-white/20 px-2 py-1 rounded hover:bg-white hover:text-black transition-colors"
+                  >GitHub</a
+                >
+              </div>
+              <p class="text-sm text-neutral-400 leading-relaxed mb-2">
+                <span class="lang-en"
+                  >Trained a ResNet-18 classifier on CIFAR-10 using PyTorch.
+                  Benchmarked CPU vs Metal GPU latency to optimize real-time
+                  inference speed.</span
+                >
+                <span class="lang-zh"
+                  >使用 PyTorch 在 CIFAR-10 上训练 ResNet-18 分类器。对比 CPU 与
+                  Metal GPU 推理延迟，优化实时预测速度。</span
+                >
+              </p>
+              <div class="flex gap-2">
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >Python</span
+                >
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >PyTorch</span
+                >
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >AI</span
+                >
+              </div>
+            </div>
+
+            <div class="group">
+              <h3
+                class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors"
+              >
+                <span class="lang-en">Digital Wellbeing Interface</span>
+                <span class="lang-zh">数字健康交互界面</span>
+              </h3>
+              <p class="text-sm text-neutral-400 leading-relaxed mb-2">
+                <span class="lang-en"
+                  >Designing a "Calm Tech" mobile experience to combat digital
+                  fatigue. Focusing on non-intrusive interaction models and
+                  recovery-oriented UX.</span
+                >
+                <span class="lang-zh"
+                  >设计基于“平静科技”理念的移动体验，对抗数字疲劳。专注于非侵入式交互模型与恢复性用户体验
+                  (UX)。</span
+                >
+              </p>
+              <div class="flex gap-2">
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >Figma</span
+                >
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >HCI</span
+                >
+                <span
+                  class="text-[10px] text-white/40 bg-white/5 px-2 py-0.5 rounded"
+                  >UX</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2
+            class="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-8 border-b border-white/10 pb-2"
+          >
+            <span class="lang-en">Tech Stack</span>
+            <span class="lang-zh">技术栈</span>
+          </h2>
+          <div class="grid grid-cols-2 gap-y-4 gap-x-8">
+            <div>
+              <div class="text-xs text-neutral-600 mb-2 font-mono">
+                <span class="lang-en">Languages</span>
+                <span class="lang-zh">编程语言</span>
+              </div>
+              <ul class="text-sm text-neutral-300 space-y-1">
+                <li>JavaScript (ES6+)</li>
+                <li>TypeScript</li>
+                <li>Python</li>
+                <li>Java</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-2 font-mono">
+                <span class="lang-en">Frameworks</span>
+                <span class="lang-zh">框架</span>
+              </div>
+              <ul class="text-sm text-neutral-300 space-y-1">
+                <li>React / Next.js</li>
+                <li>Astro</li>
+                <li>Tailwind CSS</li>
+                <li>PyTorch</li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-2 font-mono">
+                <span class="lang-en">Design</span>
+                <span class="lang-zh">设计</span>
+              </div>
+              <ul class="text-sm text-neutral-300 space-y-1">
+                <li>Figma</li>
+                <li>UI/UX Logic</li>
+                <li>Adobe Suite</li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-2 font-mono">
+                <span class="lang-en">Tools</span>
+                <span class="lang-zh">工具</span>
+              </div>
+              <ul class="text-sm text-neutral-300 space-y-1">
+                <li>Git / GitHub</li>
+                <li>Linux / Bash</li>
+                <li>VS Code</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-enter-up {
+    animation: enter-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+</style>

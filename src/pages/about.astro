@@ -1,0 +1,288 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+
+// ==========================================
+// 🔧 图片配置 (你的 1:1 方图)
+// ==========================================
+const imgPortrait = "url('/ryan-portrait.jpg')";
+const imgSport = "url('/ryan-sports.jpg')";
+const imgVibe = "url('/ryan-vibe.jpg')";
+
+// 备用图
+const fallbackPortrait =
+  "url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop')";
+const fallbackSport =
+  "url('https://images.unsplash.com/photo-1519861531473-920026393112?q=80&w=1000&auto=format&fit=crop')";
+const fallbackVibe =
+  "url('https://images.unsplash.com/photo-1444723121867-c2976811d0b5?q=80&w=1000&auto=format&fit=crop')";
+---
+
+<BaseLayout title="About Ryan Ren">
+  <Navbar />
+
+  <main
+    class="min-h-screen bg-zinc-950 text-white pt-32 pb-20 px-6 relative overflow-hidden"
+  >
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:6rem_6rem] pointer-events-none"
+    >
+    </div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div
+        class="mb-12 animate-enter-up opacity-0"
+        style="animation-delay: 0ms; animation-fill-mode: forwards;"
+      >
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-neutral-500 hover:text-white transition-colors group"
+        >
+          <div
+            class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 group-hover:bg-white/5 transition-all"
+          >
+            <svg
+              class="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg
+            >
+          </div>
+          <span class="text-xs font-mono tracking-widest uppercase">
+            <span class="lang-en">Return Home</span>
+            <span class="lang-zh">返回首页</span>
+          </span>
+        </a>
+      </div>
+
+      <div
+        class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8 animate-enter-up opacity-0"
+        style="animation-delay: 100ms;"
+      >
+        <div>
+          <h1
+            class="text-8xl md:text-9xl font-bold tracking-tighter mb-4 text-white select-none hacker-text"
+            data-value="Ryan."
+          >
+            Ryan.
+          </h1>
+
+          <div class="flex items-center gap-3 font-mono text-sm">
+            <span class="text-white">Digital Architect</span>
+            <span class="text-neutral-600">/</span>
+            <span class="text-cyan-500">ACSE @ Imperial College London</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32 items-center">
+        <div
+          class="aspect-square bg-white/5 relative group overflow-hidden border border-white/10 animate-enter-up opacity-0"
+          style="animation-delay: 200ms;"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+            style={`background-image: ${imgPortrait}, ${fallbackPortrait};`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"
+          >
+          </div>
+        </div>
+
+        <div
+          class="aspect-square bg-white/5 relative group overflow-hidden border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.1)] animate-enter-up opacity-0 md:translate-y-12"
+          style="animation-delay: 300ms;"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+            style={`background-image: ${imgSport}, ${fallbackSport};`}
+          >
+          </div>
+          <div
+            class="absolute bottom-4 left-4 font-mono text-xs bg-black/80 px-2 py-1 text-cyan-400"
+          >
+            INSTINCT
+          </div>
+        </div>
+
+        <div
+          class="aspect-square bg-white/5 relative group overflow-hidden border border-white/10 animate-enter-up opacity-0"
+          style="animation-delay: 400ms;"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+            style={`background-image: ${imgVibe}, ${fallbackVibe};`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"
+          >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 animate-enter-up opacity-0"
+        style="animation-delay: 500ms;"
+      >
+        <div class="md:col-span-7 space-y-12">
+          <div
+            class="prose prose-invert text-neutral-400 leading-relaxed font-serif text-lg"
+          >
+            <p>
+              <span class="lang-en">
+                I grew up in Xining. The air was thin, the sky high.<br />
+                Now I live in London. The rain is constant, the wind never stops.
+              </span>
+              <span class="lang-zh block leading-8 text-white/90 mt-2">
+                我在西宁长大。那里空气稀薄，天空高悬。<br />
+                现在住在伦敦。雨水连绵，风声从未停止。
+              </span>
+            </p>
+
+            <p>
+              <span class="lang-en">
+                I seek order in chaos. When coding or designing, I remove
+                everything unnecessary.<br />
+                Complexity is easy; clarity is hard. I prefer things that are quiet
+                yet powerful.
+              </span>
+              <span class="lang-zh block leading-8 text-white/90 mt-2">
+                我在混乱中寻找秩序。写代码或设计界面时，我移除一切不必要的东西。<br
+                />
+                复杂很容易，清晰很难。我喜欢那些安静但有力的事物。
+              </span>
+            </p>
+
+            <p>
+              <span class="lang-en">
+                Code happens in the mind; life happens in the body. Football,
+                basketball, the gym. These are not hobbies; they are rituals.<br
+                />
+                They remind me that I exist in the physical world.
+              </span>
+              <span class="lang-zh block leading-8 text-white/90 mt-2">
+                代码发生在脑海里，生活发生在身体里。足球、篮球、健身这些不是爱好，是仪式。<br
+                />
+                它们提醒我，我真实地存在于物理世界中。
+              </span>
+            </p>
+          </div>
+
+          <div class="border-l-2 border-white/20 pl-6 py-2">
+            <p class="text-xl italic text-white/80 mb-2 font-serif">
+              <span class="lang-en"
+                >"To keep on going, you have to maintain the rhythm."</span
+              >
+              <span class="lang-zh"
+                >"持之以恒，不乱节奏，对于长期作业实在尤为重要。"</span
+              >
+            </p>
+            <p class="text-sm text-neutral-600 font-mono">— Haruki Murakami</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 pt-2">
+          <h3
+            class="text-xs font-bold text-white uppercase tracking-widest mb-8 border-b border-white/10 pb-4"
+          >
+            Essentials
+          </h3>
+
+          <ul class="space-y-8 font-mono text-sm">
+            <li class="flex flex-col gap-1 group">
+              <span class="text-neutral-600 text-xs">Origin</span>
+              <span
+                class="text-white group-hover:text-cyan-400 transition-colors"
+                >Xining, Qinghai</span
+              >
+            </li>
+
+            <li class="flex flex-col gap-1 group">
+              <span class="text-neutral-600 text-xs">Base</span>
+              <span
+                class="text-white group-hover:text-cyan-400 transition-colors"
+                >London, UK</span
+              >
+            </li>
+
+            <li class="flex flex-col gap-1 group">
+              <span class="text-neutral-600 text-xs">Rituals</span>
+              <span
+                class="text-white group-hover:text-cyan-400 transition-colors"
+              >
+                <span class="lang-en">Football / Basketball / Gym</span>
+                <span class="lang-zh">足球 / 篮球 / 健身</span>
+              </span>
+            </li>
+
+            <li class="flex flex-col gap-1 group">
+              <span class="text-neutral-600 text-xs">Input</span>
+              <span
+                class="text-white group-hover:text-cyan-400 transition-colors"
+                >Manchester United / Murakami</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-enter-up {
+    animation: enter-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+</style>
+
+<script>
+  // ✨ "黑客解密" 文字特效
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  function runScrambleEffect() {
+    const header = document.querySelector(".hacker-text") as HTMLElement;
+    if (!header) return;
+
+    let iterations = 0;
+    const originalText = header.dataset.value || ""; // 确保是字符串
+
+    const interval = setInterval(() => {
+      header.innerText = originalText
+        .split("")
+        .map((letter: string, index: number) => {
+          // ✅ 修复：加上类型声明
+          if (index < iterations) {
+            return originalText[index];
+          }
+          return letters[Math.floor(Math.random() * 26)];
+        })
+        .join("");
+
+      if (iterations >= originalText.length) {
+        clearInterval(interval);
+      }
+
+      iterations += 1 / 3;
+    }, 30);
+  }
+
+  document.addEventListener("astro:page-load", runScrambleEffect);
+</script>

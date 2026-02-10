@@ -1,0 +1,99 @@
+---
+const links = [
+  { text: "Projects", href: "/projects" },
+  { text: "About", href: "/about" },
+  { text: "Resume", href: "/resume" },
+];
+---
+
+<header
+  id="main-header"
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b border-transparent"
+>
+  <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+    <a href="/" class="group flex items-center gap-2">
+      <div
+        class="w-2 h-2 bg-white rounded-full group-hover:bg-cyan-400 transition-colors shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+      >
+      </div>
+      <span
+        class="text-white font-bold tracking-widest text-sm group-hover:opacity-80 transition-opacity"
+        >Ryan.Rens</span
+      >
+    </a>
+
+    <nav class="flex items-center gap-6 md:gap-10">
+      <div class="hidden md:flex items-center gap-8">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class="text-sm font-medium text-white/60 hover:text-white transition-colors tracking-wide relative group"
+            >
+              {link.text}
+              <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full" />
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="w-px h-4 bg-white/10 hidden md:block"></div>
+
+      <button
+        id="lang-toggle"
+        class="text-xs font-bold text-white/80 hover:text-cyan-400 transition-colors flex items-center gap-1 uppercase tracking-widest cursor-pointer"
+        aria-label="Toggle Language"
+      >
+        <span class="lang-en">CN</span>
+        <span class="lang-zh">EN</span>
+      </button>
+
+      <a
+        href="/resume"
+        class="md:hidden text-xs font-bold text-white border border-white/20 px-3 py-1.5 rounded-full hover:bg-white hover:text-black transition-all"
+      >
+        CV
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function initNavbar() {
+    const header = document.getElementById("main-header");
+    const btn = document.getElementById("lang-toggle");
+    const body = document.body;
+
+    if (!header || !btn) return;
+
+    // 🛡️ 防止重复初始化（关键）
+    if (header.dataset.inited === "true") return;
+    header.dataset.inited = "true";
+
+    // 滚动效果
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    // 语言切换
+    const savedLang = localStorage.getItem("ryan-lang");
+    if (savedLang === "zh") body.classList.add("show-zh");
+
+    btn.addEventListener("click", () => {
+      body.classList.toggle("show-zh");
+      localStorage.setItem(
+        "ryan-lang",
+        body.classList.contains("show-zh") ? "zh" : "en",
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", initNavbar);
+</script>

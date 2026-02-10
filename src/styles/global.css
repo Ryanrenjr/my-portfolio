@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* --- 语言切换核心逻辑 --- */
+
+/* 默认状态：隐藏中文，显示英文 */
+.lang-zh {
+    display: none;
+}
+
+.lang-en {
+    display: inline-block;
+}
+
+/* 当 body 拥有 'show-zh' 类名时：隐藏英文，显示中文 */
+body.show-zh .lang-zh {
+    display: inline-block;
+}
+
+body.show-zh .lang-en {
+    display: none;
+}
+
+/* 针对块级元素的特殊处理 (防止排版错乱) */
+div.lang-zh,
+p.lang-zh,
+h1.lang-zh,
+h2.lang-zh,
+h3.lang-zh {
+    display: none;
+}
+
+body.show-zh div.lang-zh,
+body.show-zh p.lang-zh,
+body.show-zh h1.lang-zh,
+body.show-zh h2.lang-zh,
+body.show-zh h3.lang-zh {
+    display: block;
+}
+
+body.show-zh div.lang-en,
+body.show-zh p.lang-en,
+body.show-zh h1.lang-en,
+body.show-zh h2.lang-en,
+body.show-zh h3.lang-en {
+    display: none;
+}
+#main-header.scrolled {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,75 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+
+const { title } = Astro.props;
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body
+    class="bg-zinc-950 text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-200"
+  >
+    <!-- Preloader -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center transition-opacity duration-700 pointer-events-auto"
+    >
+      <div
+        class="text-4xl font-black tracking-tighter text-white/90 mb-4 animate-pulse"
+      >
+        RYAN REN
+      </div>
+      <div class="h-px w-24 bg-white/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-white/80 animate-[shimmer_1s_infinite]">
+        </div>
+      </div>
+      <div
+        class="mt-4 font-mono text-[10px] text-white/40 tracking-[0.2em] uppercase"
+      >
+        Loading Vibe...
+      </div>
+    </div>
+
+    <slot />
+
+    <style>
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+    </style>
+
+    <script>
+      // ✨ 修复后的 Preloader 逻辑
+      function hidePreloader() {
+        const preloader = document.getElementById("preloader");
+        if (!preloader) return;
+
+        // 1. 开始淡出
+        preloader.style.opacity = "0";
+        preloader.style.pointerEvents = "none";
+
+        // 2. 动画结束后完全移除 display，避免挡住点击
+        setTimeout(() => {
+          preloader.style.display = "none";
+        }, 750);
+      }
+
+      // 监听 'astro:page-load' 事件
+      // 这个事件在“首次加载”和“页面切换后”都会触发，完美解决你的问题
+      document.addEventListener("astro:page-load", hidePreloader);
+    </script>
+  </body>
+</html>

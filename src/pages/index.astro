@@ -1,17 +1,863 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
 
+// 图片资源 (完全保留你的原图配置)
+const mountainImage = "url('/snow-mountain.jpg')";
+const brunoImage = "url('/bruno.jpg')";
+const bookImage = "url('/murakami.jpg')";
+const musicImage = "url('/music.jpg')";
+const mapImage =
+  "url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop')";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Ryan Ren | Digital Architect">
+  <Navbar />
+
+  <section
+    id="hero-stage"
+    class="relative h-screen w-full overflow-hidden bg-zinc-950 flex flex-col justify-center items-center perspective-container"
+  >
+    <div
+      id="hero-bg"
+      class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-100 ease-out brightness-[0.85] scale-110"
+      style={`background-image: ${mountainImage};`}
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/20"
+      >
+      </div>
+    </div>
+
+    <div
+      id="hero-content"
+      class="relative z-10 text-center transition-transform duration-100 ease-out will-change-transform"
+    >
+      <h1
+        class="text-[18vw] md:text-[15vw] leading-[0.85] font-black tracking-tighter text-transparent bg-clip-text bg-cover bg-center select-none drop-shadow-2xl opacity-0 animate-enter-up delay-100 filter brightness-125 saturate-150"
+        style={`background-image: ${mountainImage}; -webkit-background-clip: text;`}
+      >
+        RYAN<br />REN
+      </h1>
+
+      <div
+        class="mt-12 opacity-0 animate-enter-up delay-300 inline-flex items-center gap-3 px-6 py-3 bg-black/30 border border-white/20 backdrop-blur-xl rounded-full shadow-2xl hover:bg-black/50 transition-all duration-500 group cursor-default hover:scale-105 overflow-hidden relative"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
+        >
+        </div>
+        <svg
+          class="w-4 h-4 text-cyan-300 animate-pulse"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          ><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg
+        >
+        <span
+          class="text-sm md:text-lg font-medium tracking-[0.2em] uppercase text-white group-hover:text-cyan-200 transition-colors relative z-10"
+        >
+          <span class="lang-en">Digital Architect</span>
+          <span class="lang-zh">数字架构师</span>
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="absolute bottom-12 z-20 animate-bounce text-white/60 opacity-0 animate-enter-up delay-700"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+        ><path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1"
+          d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg
+      >
+    </div>
+  </section>
+
+  <section
+    id="bento-grid"
+    class="min-h-screen bg-zinc-950 py-24 px-6 relative overflow-hidden"
+  >
+    <div
+      class="absolute top-0 left-1/4 w-[800px] h-[800px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow delay-1000"
+    >
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div
+        class="flex items-end justify-between mb-12 scroll-reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out"
+      >
+        <h2 class="text-4xl font-bold text-white tracking-tight">
+          <span class="lang-en"
+            >Selected <span class="text-neutral-500">Works & Expertise</span
+            ></span
+          >
+          <span class="lang-zh"
+            >精选 <span class="text-neutral-500">作品与能力</span></span
+          >
+        </h2>
+        <div class="hidden md:block font-mono text-xs text-neutral-600">
+          01 / OVERVIEW
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-4 grid-rows-auto md:grid-rows-3 gap-5 md:h-[800px]"
+      >
+        <a
+          href="/projects"
+          class="md:col-span-2 md:row-span-2 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-100 group relative rounded-[2rem] bg-[#0d1117] border border-white/10 p-8 overflow-hidden hover:border-cyan-500/30 hover:-translate-y-1 shadow-2xl flex flex-col justify-between cursor-pointer"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-cyan-900/10 via-transparent to-blue-900/10 opacity-100"
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+          >
+          </div>
+
+          <div class="relative z-10">
+            <div
+              class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center mb-6 border border-white/5 shadow-[0_0_15px_rgba(6,182,212,0.15)] group-hover:scale-110 transition-transform duration-500"
+            >
+              <svg
+                class="w-6 h-6 text-cyan-200"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                ><path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                ></path></svg
+              >
+            </div>
+
+            <h3
+              class="text-3xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="lang-en">Digital Solutions</span>
+              <span class="lang-zh">全栈数字方案</span>
+              <svg
+                class="w-6 h-6 text-white/30 group-hover:text-white group-hover:translate-x-1 transition-all"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                ><path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg
+              >
+            </h3>
+
+            <p class="text-neutral-400 text-sm max-w-sm leading-relaxed">
+              <span class="lang-en"
+                >Full-stack digital solutions from 0 to 1.<br />Visualizing
+                business logic into reality.</span
+              >
+              <span class="lang-zh"
+                >提供从 0 到 1 的全栈数字化解决方案。<br
+                />不仅是开发，更是商业逻辑的视觉化落地。</span
+              >
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 mt-8 relative z-10">
+            <div
+              class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 group-hover:bg-white/10 transition-colors hover:translate-x-2 duration-300"
+            >
+              <div class="p-2 bg-blue-500/20 rounded-lg text-blue-300">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path></svg
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-white">Web & UI Design</span
+                >
+                <span
+                  class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                  ><span class="lang-en">Design · Interaction</span><span
+                    class="lang-zh">网站设计 · 交互视觉</span
+                  ></span
+                >
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 group-hover:bg-white/10 transition-colors hover:translate-x-2 duration-300 delay-75"
+            >
+              <div class="p-2 bg-purple-500/20 rounded-lg text-purple-300">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                  ></path></svg
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-white"
+                  >App & Mini-Program</span
+                >
+                <span
+                  class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                  ><span class="lang-en">Mobile · Ecosystem</span><span
+                    class="lang-zh">App开发 · 小程序生态</span
+                  ></span
+                >
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 group-hover:bg-white/10 transition-colors hover:translate-x-2 duration-300 delay-100"
+            >
+              <div class="p-2 bg-green-500/20 rounded-lg text-green-300">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-white"
+                  >Branding & Operations</span
+                >
+                <span
+                  class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                  ><span class="lang-en">Strategy · Growth</span><span
+                    class="lang-zh">品牌定位 · 公司运营</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <div
+          class="md:col-span-2 md:row-span-1 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-200 group relative rounded-[2rem] bg-neutral-900 border border-white/5 overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-red-900/10"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-700 brightness-[0.7] group-hover:brightness-110 group-hover:scale-105"
+            style={`background-image: ${bookImage}; background-position: center 30%;`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent mix-blend-multiply"
+          >
+          </div>
+          <div
+            class="relative z-10 h-full p-8 flex flex-col justify-center max-w-lg"
+          >
+            <div class="flex items-center gap-2 mb-3">
+              <div
+                class="w-1 h-4 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]"
+              >
+              </div>
+              <span
+                class="text-[10px] font-bold text-white/70 tracking-[0.2em] uppercase"
+                >Philosophy</span
+              >
+            </div>
+            <p
+              class="text-lg font-serif text-white leading-relaxed italic drop-shadow-lg group-hover:translate-x-1 transition-transform duration-500"
+            >
+              <span class="lang-en"
+                >"To keep on going, you have to maintain the rhythm. This is the
+                important thing for long-term projects."</span
+              >
+              <span class="lang-zh"
+                >"持之以恒，不乱节奏，对于长期作业实在尤为重要。"</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="md:col-span-1 md:row-span-1 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-300 group relative rounded-[2rem] bg-[#2a0a0a] border border-white/5 overflow-hidden hover:-translate-y-1 hover:border-red-500/30"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-700 brightness-[0.8] group-hover:brightness-110 group-hover:scale-110"
+            style={`background-image: ${brunoImage};`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-red-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"
+          >
+          </div>
+          <div
+            class="relative z-10 h-full p-6 flex flex-col justify-end text-white"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-red-600/30 backdrop-blur-md flex items-center justify-center mb-2 border border-red-500/30 group-hover:bg-red-600 group-hover:border-red-500 transition-colors shadow-lg group-hover:scale-110 duration-300"
+            >
+              <svg
+                class="w-4 h-4 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                ><path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg
+              >
+            </div>
+            <h3
+              class="text-sm font-bold uppercase tracking-wider drop-shadow-md"
+            >
+              Energy
+            </h3>
+            <p class="text-[10px] text-white/60 mt-1 font-medium">
+              Manchester United
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="md:col-span-1 md:row-span-1 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-400 group relative rounded-[2rem] bg-[#1a0f05] border border-white/5 overflow-hidden hover:-translate-y-1 hover:border-orange-500/30"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-700 brightness-[0.8] group-hover:brightness-110 group-hover:scale-110"
+            style={`background-image: ${musicImage};`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-orange-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"
+          >
+          </div>
+          <div
+            class="relative z-10 h-full p-6 flex flex-col justify-end text-white"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-orange-500/30 backdrop-blur-md flex items-center justify-center mb-2 border border-orange-500/30 group-hover:bg-orange-500 group-hover:border-orange-400 transition-colors shadow-lg group-hover:scale-110 duration-300"
+            >
+              <svg
+                class="w-4 h-4 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                ><path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+                ></path></svg
+              >
+            </div>
+            <h3
+              class="text-sm font-bold uppercase tracking-wider drop-shadow-md"
+            >
+              Rhythm
+            </h3>
+            <p class="text-[10px] text-white/60 mt-1 font-medium">
+              Jacob Collier
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="/about"
+          class="md:col-span-2 md:row-span-1 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-500 group relative rounded-[2rem] bg-[#0d1117] border border-white/5 overflow-hidden hover:bg-white/5 hover:-translate-y-1 flex flex-col md:flex-row cursor-pointer"
+        >
+          <div
+            class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500 to-blue-600 opacity-50 group-hover:opacity-100 transition-opacity"
+          >
+          </div>
+          <div
+            class="w-full md:w-1/3 bg-black/40 border-r border-white/5 p-6 relative font-mono text-[10px] text-neutral-500 leading-loose select-none flex flex-col justify-center group-hover:text-neutral-400 transition-colors"
+          >
+            <div>
+              <span class="text-purple-400">class</span>
+              <span class="text-yellow-400">Ryan</span>
+              <span class="text-white">&#123;</span><br />
+              &nbsp;&nbsp;major: <span class="text-green-400">'CS'</span>;<br />
+              &nbsp;&nbsp;role: <span class="text-green-400">'FullStack'</span
+              >;<br />
+              <span class="text-white">&#125;</span>
+            </div>
+          </div>
+          <div
+            class="w-full md:w-2/3 p-8 flex flex-col justify-center relative"
+          >
+            <div
+              class="text-[10px] font-bold text-cyan-400 mb-2 uppercase tracking-widest flex items-center gap-2"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)] animate-pulse"
+              ></span>
+              The Developer
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">
+              <span class="lang-en">CS Student & Creator</span>
+              <span class="lang-zh">CS 学生 & 创造者</span>
+            </h3>
+            <p
+              class="text-neutral-400 text-xs md:text-sm leading-relaxed group-hover:text-neutral-300 transition-colors"
+            >
+              <span class="lang-en"
+                >Building minimalist architecture and extreme performance.</span
+              >
+              <span class="lang-zh"
+                >构建极简架构与极致性能。探索代码与设计的边界。</span
+              >
+            </p>
+          </div>
+          <div
+            class="absolute top-6 right-6 text-white/20 group-hover:text-white group-hover:-translate-y-1 group-hover:translate-x-1 transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg
+            >
+          </div>
+        </a>
+
+        <div
+          class="md:col-span-2 md:row-span-1 scroll-reveal opacity-0 translate-y-8 transition-all duration-700 ease-out delay-600 group relative rounded-[2rem] bg-[#05110a] border border-white/5 overflow-hidden hover:-translate-y-1 hover:border-emerald-500/20"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-700 opacity-40 grayscale-[0.8] group-hover:grayscale-0 group-hover:opacity-60"
+            style={`background-image: ${mapImage};`}
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"
+          >
+          </div>
+          <div
+            class="absolute top-1/2 left-3/4 w-[300px] h-[300px] bg-emerald-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none"
+          >
+          </div>
+          <div
+            class="relative z-10 h-full p-8 flex justify-between items-center"
+          >
+            <div class="flex flex-col justify-between h-full">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"
+                  ></span>
+                </span>
+                <span
+                  class="text-[10px] font-bold text-emerald-400 tracking-widest uppercase"
+                >
+                  <span class="lang-en">System Online</span>
+                  <span class="lang-zh">系统在线</span>
+                </span>
+              </div>
+              <div>
+                <div
+                  id="greeting-text"
+                  class="text-neutral-400 text-xs font-mono mb-1"
+                >
+                  Loading status...
+                </div>
+                <div
+                  class="text-3xl font-bold text-white tabular-nums tracking-tight"
+                  id="london-clock"
+                >
+                  00:00:00
+                </div>
+                <div
+                  class="text-[10px] text-white/40 font-bold uppercase tracking-[0.2em] mt-1"
+                >
+                  <span class="lang-en">London, UK</span>
+                  <span class="lang-zh">英国 · 伦敦</span>
+                </div>
+              </div>
+            </div>
+            <a
+              href="#footer-contact"
+              class="relative group/btn flex flex-col items-center justify-center w-24 h-24 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm hover:scale-105 hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300"
+            >
+              <svg
+                class="w-6 h-6 text-white group-hover/btn:text-emerald-400 transition-colors mb-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                ><path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg
+              >
+              <span
+                class="text-[10px] font-bold text-white/60 group-hover/btn:text-emerald-300 uppercase tracking-wider"
+              >
+                <span class="lang-en">Connect</span>
+                <span class="lang-zh">建立连接</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer
+    id="footer-contact"
+    class="bg-zinc-950 text-white/40 py-20 border-t border-white/5 relative z-50 overflow-visible"
+  >
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div
+        class="absolute -bottom-10 -right-10 text-[15rem] font-black text-white/5 select-none leading-none z-0"
+      >
+        2026
+      </div>
+    </div>
+
+    <div
+      class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10"
+    >
+      <div class="space-y-4 md:col-span-1">
+        <h4 class="text-white font-bold text-lg tracking-tight">Ryan Ren.</h4>
+        <p class="text-sm font-mono leading-relaxed">
+          © 2026 Digital Architect.<br />
+          London, United Kingdom.
+        </p>
+      </div>
+
+      <div class="space-y-6 md:col-span-1">
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest">
+          Connect
+        </h4>
+        <div class="flex flex-col gap-4 text-sm">
+          <div class="group relative w-fit">
+            <div
+              class="flex items-center gap-3 cursor-pointer hover:text-green-400 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"
+                ><path
+                  d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.067 5.591-.13.975-.629 2.508-1.42 3.468 0 0 1.688.163 3.656-.995a9.66 9.66 0 003.388.618h.02c-.01-.19-.02-.383-.02-.577 0-5.18 4.793-9.398 10.686-9.398.818 0 1.62.103 2.395.297C20.375 4.67 15.037 2.188 8.691 2.188zm10.687 7.344c-5.068 0-9.192 3.627-9.192 8.08 0 4.455 4.124 8.082 9.192 8.082 1.08 0 2.12-.178 3.093-.497 1.691.996 3.144.856 3.144.856-.68-.825-1.109-2.143-1.22-2.982 1.63-1.192 2.637-2.903 2.637-4.805 0-4.453-4.125-8.08-9.193-8.08z"
+                ></path></svg
+              >
+              <span class="lang-en">WeChat</span>
+              <span class="lang-zh">微信</span>
+            </div>
+            <div
+              class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-32 h-32 bg-white p-2 rounded-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none shadow-2xl z-50"
+            >
+              <img
+                src="/wechat.jpg"
+                alt="WeChat"
+                class="w-full h-full object-contain"
+              />
+              <div
+                class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white rotate-45"
+              >
+              </div>
+            </div>
+          </div>
+          <div class="group relative w-fit">
+            <div
+              class="flex items-center gap-3 cursor-pointer hover:text-pink-400 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"
+                ><path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                ></path></svg
+              >
+              <span class="lang-en">Instagram</span>
+              <span class="lang-zh">Instagram</span>
+            </div>
+            <div
+              class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-32 h-32 bg-white p-2 rounded-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none shadow-2xl z-50"
+            >
+              <img
+                src="/instagram.jpg"
+                alt="Instagram"
+                class="w-full h-full object-contain"
+              />
+              <div
+                class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white rotate-45"
+              >
+              </div>
+            </div>
+          </div>
+          <div class="group relative w-fit">
+            <div
+              class="flex items-center gap-3 cursor-pointer hover:text-red-400 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"
+                ><path
+                  d="M19.8 4.5a1.8 1.8 0 0 0-1.8-1.8H6a1.8 1.8 0 0 0-1.8 1.8v15a1.8 1.8 0 0 0 1.8 1.8h12a1.8 1.8 0 0 0 1.8-1.8V4.5ZM8.5 7.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 9a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0-9a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
+                ></path></svg
+              >
+              <span class="lang-en">Red Note</span>
+              <span class="lang-zh">小红书</span>
+            </div>
+            <div
+              class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-32 h-32 bg-white p-2 rounded-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none shadow-2xl z-50"
+            >
+              <img
+                src="/xiaohongshu.jpg"
+                alt="Xiaohongshu"
+                class="w-full h-full object-contain"
+              />
+              <div
+                class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white rotate-45"
+              >
+              </div>
+            </div>
+          </div>
+          <a
+            href="mailto:Ryanrenjr@outlook.com"
+            class="flex items-center gap-3 group hover:text-blue-400 transition-colors w-fit"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path></svg
+            >
+            <span>Ryanrenjr@outlook.com</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-6 md:col-span-1">
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest">
+          <span class="lang-en">Explore</span>
+          <span class="lang-zh">探索</span>
+        </h4>
+        <div class="flex flex-col gap-4 text-sm">
+          <a href="#" class="hover:text-cyan-400 transition-colors">
+            <span class="lang-en">Home</span>
+            <span class="lang-zh">主页</span>
+          </a>
+          <a href="/projects" class="hover:text-cyan-400 transition-colors">
+            <span class="lang-en">Featured Work</span>
+            <span class="lang-zh">精选作品</span>
+          </a>
+          <a
+            href="/resume"
+            class="hover:text-cyan-400 transition-colors flex items-center gap-2"
+          >
+            <span class="lang-en">Resume / CV</span>
+            <span class="lang-zh">简历 PDF</span>
+            <span class="w-2 h-2 rounded-full bg-cyan-500/50"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-6 md:col-span-1">
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest">
+          <span class="lang-en">Colophon</span>
+          <span class="lang-zh">技术架构</span>
+        </h4>
+        <div class="flex flex-col gap-3 text-xs text-neutral-500 font-mono">
+          <p>
+            <span class="lang-en">Designed & Built by Ryan.</span>
+            <span class="lang-zh">Ryan 设计与开发</span>
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/5"
+              >Astro 5.0</span
+            >
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/5"
+              >Tailwind</span
+            >
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/5"
+              >Vercel</span
+            >
+          </div>
+          <div class="pt-2 flex items-center gap-2 text-emerald-500/80">
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+              ></span>
+            </span>
+            <span>All systems normal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .perspective-container {
+    perspective: 1000px;
+  }
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.1);
+    }
+  }
+  @keyframes bounce-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  .animate-enter-up {
+    animation: enter-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .animate-pulse-slow {
+    animation: pulse-slow 6s ease-in-out infinite;
+  }
+  .animate-bounce-slow {
+    animation: bounce-slow 3s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  // ✨ 核心修复：将所有逻辑封装，并在 astro:page-load 时运行
+  // 这样每次页面切换回来，脚本都会重新执行，确保动效和链接正常
+  function initHome() {
+    const stage = document.getElementById("hero-stage");
+    const bg = document.getElementById("hero-bg");
+    const content = document.getElementById("hero-content");
+
+    // 1. 视差效果
+    if (stage && bg && content) {
+      stage.addEventListener("mousemove", (e) => {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        const moveX = (x - 0.5) * 20;
+        const moveY = (y - 0.5) * 20;
+        bg.style.transform = `scale(1.1) translate(${-moveX * 0.5}px, ${-moveY * 0.5}px)`;
+        content.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    }
+
+    // 2. 滚动揭示
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("opacity-0", "translate-y-8");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+
+    document.querySelectorAll(".scroll-reveal").forEach((el) => {
+      observer.observe(el);
+    });
+
+    // 3. 时钟逻辑 (带清理功能)
+    const clockEl = document.getElementById("london-clock");
+    const greetingEl = document.getElementById("greeting-text");
+
+    if (clockEl && greetingEl) {
+      const updateTime = () => {
+        const now = new Date();
+        const options = {
+          timeZone: "Europe/London",
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        };
+        // @ts-ignore
+        const timeString = new Intl.DateTimeFormat("en-GB", options).format(
+          now,
+        );
+        clockEl.innerText = timeString;
+
+        const hour = parseInt(timeString.split(":")[0]);
+        let greeting = "Good Night 🌙";
+        if (hour >= 5 && hour < 12) greeting = "Good Morning ☀️";
+        else if (hour >= 12 && hour < 18) greeting = "Good Afternoon ☕️";
+        else if (hour >= 18 && hour < 22) greeting = "Good Evening 🌆";
+        greetingEl.innerText = greeting;
+      };
+
+      updateTime();
+      const intervalId = setInterval(updateTime, 1000);
+
+      // 清理函数：离开页面时停止时钟，防止内存泄漏
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          clearInterval(intervalId);
+        },
+        { once: true },
+      );
+    }
+  }
+
+  // 绑定 Astro 生命周期
+  document.addEventListener("astro:page-load", initHome);
+</script>
